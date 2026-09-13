@@ -1,9 +1,9 @@
 class OnboardingModel {
-  String title;
-  String description;
-  String image;
+  final String title;
+  final String description;
+  final String image;
 
-  OnboardingModel({
+  const OnboardingModel({
     required this.title,
     required this.description,
     required this.image,
@@ -11,23 +11,23 @@ class OnboardingModel {
 }
 
 abstract class OnboardingData {
-  static List<OnboardingModel> item = [
+  static const List<OnboardingModel> items = [
     OnboardingModel(
-      title: 'Various Collections Of TheLatest Products',
+      title: 'Various Collections Of The Latest Products',
       description:
-          'Urna amet, suspendisse ullamcorper ac elit diamfacilisis cursus vestibulum.',
+          'Urna amet, suspendisse ullamcorper ac elit diam facilisis cursus vestibulum.',
       image: 'assets/images/one.gif',
     ),
     OnboardingModel(
       title: 'Complete Collection Of Colors And Sizes',
       description:
-          'Urna amet, suspendisse ullamcorper ac elit diamfacilisis cursus vestibulum.',
+          'Urna amet, suspendisse ullamcorper ac elit diam facilisis cursus vestibulum.',
       image: 'assets/images/two.gif',
     ),
     OnboardingModel(
       title: 'Find The Most Suitable Outfit For You',
       description:
-          'Urna amet, suspendisse ullamcorper ac elit diamfacilisis cursus vestibulum.',
+          'Urna amet, suspendisse ullamcorper ac elit diam facilisis cursus vestibulum.',
       image: 'assets/images/three.gif',
     ),
   ];

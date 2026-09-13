@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kutuku_e_commera/features/onboarding/data/models/onboarding_model.dart';
-import 'package:kutuku_e_commera/features/onboarding/widgets/custom_page_indicator.dart';
-import 'package:kutuku_e_commera/features/onboarding/widgets/onboarding_body.dart';
+import 'package:kutuku_e_commera/features/onboarding/presentation/widgets/onboarding_body.dart';
 
 class OnboardingView extends StatefulWidget {
   const OnboardingView({super.key});
@@ -11,7 +10,6 @@ class OnboardingView extends StatefulWidget {
 }
 
 class _OnboardingViewState extends State<OnboardingView> {
-  // ignore: unused_field
   late PageController _pageController;
   bool onLastPage = false;
 
@@ -30,26 +28,20 @@ class _OnboardingViewState extends State<OnboardingView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
-          Expanded(
-            child: PageView.builder(
-              controller: _pageController,
-              itemCount: OnboardingData.item.length,
-              onPageChanged: (index) {
-                setState(() {
-                  onLastPage = index == 2;
-                });
-              },
-              itemBuilder: (context, index) {
-                return OnboardingBody(
-                  pageController: _pageController,
-                  onboardingBody: OnboardingData.item[index],
-                );
-              },
-            ),
-          ),
-        ],
+      body: PageView.builder(
+        controller: _pageController,
+        itemCount: OnboardingData.items.length,
+        onPageChanged: (index) {
+          setState(() {
+            onLastPage = index == OnboardingData.items.length - 1;
+          });
+        },
+        itemBuilder: (context, index) {
+          return OnboardingBody(
+            pageController: _pageController,
+            onboardingBody: OnboardingData.items[index],
+          );
+        },
       ),
     );
   }

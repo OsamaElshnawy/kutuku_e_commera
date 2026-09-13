@@ -4,20 +4,21 @@ import 'package:kutuku_e_commera/features/onboarding/data/models/onboarding_mode
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class CustomPageIndicator extends StatelessWidget {
-  const CustomPageIndicator({super.key, required this._pageController});
+  const CustomPageIndicator({super.key, required this.pageController});
 
-  final PageController _pageController;
+  final PageController pageController;
 
   @override
   Widget build(BuildContext context) {
     return SmoothPageIndicator(
-      controller: _pageController,
-      count: OnboardingData.item.length,
+      controller: pageController,
+      count: OnboardingData.items.length,
       effect: const ExpandingDotsEffect(
-        dotHeight: 5,
-        dotWidth: 5,
+        dotHeight: 6,
+        dotWidth: 6,
         activeDotColor: AppColors.primary,
         dotColor: Colors.grey,
+        expansionFactor: 3,
       ),
     );
   }
