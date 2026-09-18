@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "105280003908",
+    "project_id": "kutuku-e-commera",
+    "storage_bucket": "kutuku-e-commera.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:105280003908:android:44fdcb46f7d756a401c111",
+        "android_client_info": {
+          "package_name": "com.example.kutuku_e_commera"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDiPXqxoKRJRqStRrzw4cyWdRR6NI8pkpc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

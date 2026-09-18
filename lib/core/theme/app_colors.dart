@@ -11,7 +11,7 @@ abstract class AppColors {
   static const Color headline = Color(0xFFF6F6F6);
   static const Color black = Color(0xFF000000);
   static const Color navyBlue = Color(0xFF181D31);
-  static const Color lightPurble = Color.fromARGB(255, 157, 155, 201);
+  static const Color lightPurble = Color(0xFFB7BDCB);
 
   // Status & Utility Colors
   static const Color lightGreen = Color(0xFF00D261);
