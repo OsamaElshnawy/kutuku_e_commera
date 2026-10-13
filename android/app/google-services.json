@@ -12,7 +12,20 @@
           "package_name": "com.example.kutuku_e_commera"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "105280003908-huoaf5ellagp47eetrc9cvelcmkt0pjh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.kutuku_e_commera",
+            "certificate_hash": "b1d8453178cb84d679c7f84fa626904a37365aeb"
+          }
+        },
+        {
+          "client_id": "105280003908-po95lv9f0mu779nc6g4f9mq4iq30k32l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDiPXqxoKRJRqStRrzw4cyWdRR6NI8pkpc"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "105280003908-po95lv9f0mu779nc6g4f9mq4iq30k32l.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "105280003908-qi9a48kd78ab3omu4nem6h4gae4b7agt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.kutukuECommera"
+              }
+            }
+          ]
         }
       }
     }

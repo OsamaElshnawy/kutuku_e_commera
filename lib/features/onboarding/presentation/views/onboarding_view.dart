@@ -32,51 +32,54 @@ class _OnboardingViewState extends State<OnboardingView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: PageView.builder(
-              controller: _pageController,
-              itemCount: OnboardingData.items.length,
-              onPageChanged: (index) {
-                setState(() {
-                  onLastPage = index == OnboardingData.items.length - 1;
-                });
-              },
-              itemBuilder: (context, index) {
-                return OnboardingBody(
-                  pageController: _pageController,
-                  onboardingBody: OnboardingData.items[index],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Scaffold(
+        body: Column(
+          children: [
+            Expanded(
+              child: PageView.builder(
+                controller: _pageController,
+                itemCount: OnboardingData.items.length,
+                onPageChanged: (index) {
+                  setState(() {
+                    onLastPage = index == OnboardingData.items.length - 1;
+                  });
+                },
+                itemBuilder: (context, index) {
+                  return OnboardingBody(
+                    pageController: _pageController,
+                    onboardingBody: OnboardingData.items[index],
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 24),
+            CustomButton(
+              buttonColor: AppColors.primary,
+              buttonTitle: 'Create Account',
+              textStyle: AppTextStyles.buttonText(color: Colors.white),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const RegisterView()),
                 );
               },
             ),
-          ),
-          const SizedBox(height: 24),
-          CustomButton(
-            buttonColor: AppColors.primary,
-            buttonTitle: 'Create Account',
-            textStyle: AppTextStyles.buttonText(color: Colors.white),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const RegisterView()),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          CustomButton(
-            buttonColor: AppColors.background,
-            buttonTitle: 'Already Have an Account?',
-            textStyle: AppTextStyles.buttonTextLight(),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const LoginView()),
-              );
-            },
-          ),
-        ],
+            const SizedBox(height: 12),
+            CustomButton(
+              buttonColor: AppColors.background,
+              buttonTitle: 'Already Have an Account?',
+              textStyle: AppTextStyles.buttonTextLight(),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginView()),
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
