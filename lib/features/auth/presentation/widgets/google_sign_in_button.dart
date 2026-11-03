@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kutuku_e_commera/core/theme/app_colors.dart';
+import 'package:kutuku_e_commera/core/theme/app_text_styles.dart';
 
 class GoogleSignInButton extends StatelessWidget {
   const GoogleSignInButton({super.key, required this.onPressed});
@@ -9,7 +10,7 @@ class GoogleSignInButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 64,
+      height: 56, // الارتفاع القياسي المناسب للشاشات
       width: double.infinity,
       child: ElevatedButton(
         onPressed: onPressed,
@@ -26,9 +27,12 @@ class GoogleSignInButton extends StatelessWidget {
           children: [
             Image.asset('assets/images/google.png', width: 24, height: 24),
             const SizedBox(width: 14),
-            const Text(
+            Text(
               'Sign In with Google',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              style: AppTextStyles.headingMedium().copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ],
         ),

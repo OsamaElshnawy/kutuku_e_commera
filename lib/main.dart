@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kutuku_e_commera/core/theme/app_theme.dart';
+import 'package:kutuku_e_commera/features/auth/presentation/views/wrapper.dart';
 import 'package:kutuku_e_commera/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -19,7 +20,7 @@ class Kutuku extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Kutuku',
       theme: AppTheme.lightTheme,
-      home: const OnboardingView(),
+      home: const Wrapper(),
     );
   }
 }

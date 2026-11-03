@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kutuku_e_commera/core/theme/app_colors.dart';
+import 'package:kutuku_e_commera/core/theme/app_text_styles.dart';
 
 class VerificationView extends StatefulWidget {
   const VerificationView({
@@ -34,35 +36,50 @@ class _VerificationViewState extends State<VerificationView> {
 
   void _submitCode() {
     final code = _controllers.map((controller) => controller.text).join();
-    widget.onSubmit(code);
+    if (code.length == 4) {
+      widget.onSubmit(code);
+    }
   }
 
   void _handleResend() {
-    // تفريغ كافة حقول الإدخال عند طلب كود جديد
     for (final controller in _controllers) {
       controller.clear();
     }
-    // إعادة المؤشر للخانة الأولى
     _focusNodes[0].requestFocus();
-
-    // استدعاء دالة إعادة الإرسال الممررة من الشاشة الأب
     widget.onResend();
+  }
+
+  // معالجة لصق الرمز المكون من 4 أرقام دفعة واحدة
+  void _onCodeChanged(String value, int index) {
+    if (value.length > 1) {
+      final digits = value.trim().split('');
+      for (int i = 0; i < 4 && i < digits.length; i++) {
+        _controllers[i].text = digits[i];
+      }
+      _focusNodes[3].requestFocus();
+      FocusScope.of(context).unfocus();
+      return;
+    }
+
+    if (value.isNotEmpty && index < 3) {
+      _focusNodes[index + 1].requestFocus();
+    } else if (value.isEmpty && index > 0) {
+      _focusNodes[index - 1].requestFocus();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    const purple = Color(0xFF514BB5);
-
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
-        title: const Text(
+        title: Text(
           'Verification',
-          style: TextStyle(
-            color: Color(0xFF252638),
+          style: AppTextStyles.headingMedium().copyWith(
+            color: const Color(0xFF252638),
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
@@ -93,7 +110,7 @@ class _VerificationViewState extends State<VerificationView> {
                     width: 58,
                     height: 58,
                     decoration: const BoxDecoration(
-                      color: purple,
+                      color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -106,20 +123,19 @@ class _VerificationViewState extends State<VerificationView> {
               ),
 
               const SizedBox(height: 20),
-              const Text(
+              Text(
                 'Verification Code',
-                style: TextStyle(
-                  color: Color(0xFF252638),
+                style: AppTextStyles.headingLarge().copyWith(
+                  color: const Color(0xFF252638),
                   fontSize: 17,
-                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 'We have sent the code verification to\n${widget.email}',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Color(0xFFA7A8B5),
+                style: AppTextStyles.headingMedium().copyWith(
+                  color: const Color(0xFFA7A8B5),
                   fontSize: 12,
                   height: 1.5,
                 ),
@@ -134,8 +150,8 @@ class _VerificationViewState extends State<VerificationView> {
                   return Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: SizedBox(
-                      width: 42,
-                      height: 48,
+                      width: 44,
+                      height: 50,
                       child: TextField(
                         controller: _controllers[index],
                         focusNode: _focusNodes[index],
@@ -144,10 +160,9 @@ class _VerificationViewState extends State<VerificationView> {
                         autofillHints: const [AutofillHints.oneTimeCode],
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(1),
                         ],
                         style: const TextStyle(
-                          fontSize: 17,
+                          fontSize: 18,
                           fontWeight: FontWeight.w600,
                         ),
                         decoration: InputDecoration(
@@ -162,18 +177,12 @@ class _VerificationViewState extends State<VerificationView> {
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: const BorderSide(
-                              color: purple,
+                              color: AppColors.primary,
                               width: 1.5,
                             ),
                           ),
                         ),
-                        onChanged: (value) {
-                          if (value.isNotEmpty && index < 3) {
-                            _focusNodes[index + 1].requestFocus();
-                          } else if (value.isEmpty && index > 0) {
-                            _focusNodes[index - 1].requestFocus();
-                          }
-                        },
+                        onChanged: (value) => _onCodeChanged(value, index),
                       ),
                     ),
                   );
@@ -187,19 +196,19 @@ class _VerificationViewState extends State<VerificationView> {
                 child: ElevatedButton(
                   onPressed: _submitCode,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: purple,
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: const StadiumBorder(),
                   ),
                   child: const Text(
                     'Submit',
-                    style: TextStyle(fontWeight: FontWeight.w600),
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -217,7 +226,7 @@ class _VerificationViewState extends State<VerificationView> {
                     child: const Text(
                       'Resend',
                       style: TextStyle(
-                        color: purple,
+                        color: AppColors.primary,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),

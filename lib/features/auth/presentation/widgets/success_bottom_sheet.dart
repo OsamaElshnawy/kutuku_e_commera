@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kutuku_e_commera/core/theme/app_colors.dart';
+import 'package:kutuku_e_commera/core/theme/app_text_styles.dart';
 
 class SuccessBottomSheet extends StatelessWidget {
   const SuccessBottomSheet({super.key, required this.onGoToHome});
@@ -7,8 +9,6 @@ class SuccessBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const purple = Color(0xFF514BB5);
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -53,23 +53,22 @@ class SuccessBottomSheet extends StatelessWidget {
           const SizedBox(height: 24),
 
           // Title
-          const Text(
+          Text(
             'Register Success',
-            style: TextStyle(
+            style: AppTextStyles.headingLarge().copyWith(
               fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF252638),
+              color: const Color(0xFF252638),
             ),
           ),
           const SizedBox(height: 12),
 
           // Subtitle
-          const Text(
+          Text(
             'Congratulation! your account already created.\nPlease login to get amazing experience.',
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: AppTextStyles.headingMedium().copyWith(
               fontSize: 13,
-              color: Color(0xFFA7A8B5),
+              color: const Color(0xFFA7A8B5),
               height: 1.5,
             ),
           ),
@@ -82,7 +81,7 @@ class SuccessBottomSheet extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onGoToHome,
               style: ElevatedButton.styleFrom(
-                backgroundColor: purple,
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(

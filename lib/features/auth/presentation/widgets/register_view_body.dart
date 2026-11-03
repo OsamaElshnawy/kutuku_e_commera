@@ -4,8 +4,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:kutuku_e_commera/features/auth/presentation/views/home_view.dart';
+import 'package:kutuku_e_commera/features/home/presentation/views/home_view.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+
 import 'package:kutuku_e_commera/core/theme/app_colors.dart';
 import 'package:kutuku_e_commera/core/theme/app_text_styles.dart';
 import 'package:kutuku_e_commera/features/auth/presentation/widgets/custom_head_line.dart';
@@ -62,6 +63,7 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
               children: [
                 const RegisterHeader(),
                 const SizedBox(height: 25),
+
                 // Username
                 CustomHeadLine(
                   headLine: 'Username',
@@ -76,7 +78,7 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
                     if (value == null || value.isEmpty) {
                       return 'Please enter your username';
                     }
-                    if (value.length < 3) {
+                    if (value.trim().length < 3) {
                       return 'Username must be at least 3 characters';
                     }
                     return null;
@@ -98,7 +100,7 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
                     if (value == null || value.isEmpty) {
                       return 'Please enter your email';
                     }
-                    if (!_emailRegex.hasMatch(value)) {
+                    if (!_emailRegex.hasMatch(value.trim())) {
                       return 'Please enter a valid email address';
                     }
                     return null;
@@ -169,10 +171,8 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
     FocusScope.of(context).unfocus();
     setState(() => isLoading = true);
 
-    // 1. توليد الرمز العشوائي (4 أرقام)
     String currentCode = _generateVerificationCode();
 
-    // 2. إرسال البريد الإلكتروني عبر Dio
     bool isSent = await sendEmailOTP(
       userEmail: _emailController.text.trim(),
       otpCode: currentCode,
@@ -187,7 +187,6 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
 
     if (!mounted) return;
 
-    // 3. الانتقال لشاشة VerificationView بعد النجاح
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) {
@@ -195,14 +194,13 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
             email: _emailController.text.trim(),
             onSubmit: (enteredCode) async {
               if (enteredCode == currentCode) {
-                await registerUser();
-                if (mounted) _showSuccessBottomSheet();
+                bool success = await registerUser();
+                if (success && mounted) _showSuccessBottomSheet();
               } else {
                 _showErrorSnackBar('رمز التحقق غير صحيح، حاول مرة أخرى');
               }
             },
             onResend: () async {
-              // إعادة توليد وإرسال رمز جديد بـ Dio عند الضغط على Resend
               currentCode = _generateVerificationCode();
               await sendEmailOTP(
                 userEmail: _emailController.text.trim(),
@@ -226,14 +224,12 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
       ),
       builder: (sheetContext) {
         return SuccessBottomSheet(
-          // Navigate to HomeView
-
           onGoToHome: () {
             Navigator.pop(sheetContext);
-            Navigator.pop(context);
-            Navigator.push(
+            Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => const HomeView()),
+              (route) => false,
             );
           },
         );
@@ -241,9 +237,7 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
     );
   }
 
-  Future<void> registerUser() async {
-    setState(() => isLoading = true);
-
+  Future<bool> registerUser() async {
     try {
       UserCredential userCredential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(
@@ -255,10 +249,13 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
         _usernameController.text.trim(),
       );
       await userCredential.user?.reload();
+      return true;
     } on FirebaseAuthException catch (e) {
       if (mounted) handleAuthError(e);
-    } finally {
-      if (mounted) setState(() => isLoading = false);
+      return false;
+    } catch (_) {
+      if (mounted) _showErrorSnackBar('حدث خطأ أثناء إنشاء الحساب');
+      return false;
     }
   }
 
@@ -284,13 +281,11 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
     required String userEmail,
     required String otpCode,
   }) async {
-    print('📧 Sending to: $userEmail'); // ✅ للتأكد
-    print('🔑 OTP: $otpCode');
     final dio = Dio();
 
-    const serviceId = 'service_7a1ou8s'; // من حساب EmailJS
-    const templateId = 'template_zmji231'; // من حساب EmailJS
-    const userId = 'wFw-LFdaW7xozmiec'; // من حساب EmailJS
+    const serviceId = 'service_7a1ou8s';
+    const templateId = 'template_zmji231';
+    const userId = 'wFw-LFdaW7xozmiec';
 
     const url = 'https://api.emailjs.com/api/v1.0/email/send';
 
@@ -306,18 +301,10 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
         options: Options(headers: {'Content-Type': 'application/json'}),
       );
 
-      if (kDebugMode) {
-        print('✅ Email sent successfully: ${response.statusCode}');
-      }
       return response.statusCode == 200;
-    } on DioException catch (e) {
-      if (kDebugMode) {
-        print('❌ Dio Error: ${e.response?.statusCode} - ${e.response?.data}');
-      }
-      return false;
     } catch (e) {
       if (kDebugMode) {
-        print('❌ Unexpected Error: $e');
+        print('❌ Dio/EmailJS Error: $e');
       }
       return false;
     }
@@ -333,8 +320,9 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
         if (defaultTargetPlatform == TargetPlatform.android) {
           await googleSignIn.initialize();
         }
-        final GoogleSignInAccount googleUser = await googleSignIn
+        final GoogleSignInAccount? googleUser = await googleSignIn
             .authenticate();
+        if (googleUser == null) return;
 
         final GoogleSignInAuthentication googleAuth = googleUser.authentication;
         final AuthCredential credential = GoogleAuthProvider.credential(
@@ -342,9 +330,17 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
         );
         await FirebaseAuth.instance.signInWithCredential(credential);
       }
+
+      if (mounted) {
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => const HomeView()),
+          (route) => false,
+        );
+      }
     } catch (_) {
       if (mounted) {
-        _showErrorSnackBar(' Unexpected Error while signin with Google');
+        _showErrorSnackBar('حدث خطأ أثناء تسجيل الدخول بـ Google');
       }
     }
   }

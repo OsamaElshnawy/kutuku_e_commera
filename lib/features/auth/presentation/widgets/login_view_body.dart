@@ -2,15 +2,16 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:kutuku_e_commera/features/home/presentation/views/home_view.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+
 import 'package:kutuku_e_commera/core/theme/app_colors.dart';
 import 'package:kutuku_e_commera/core/theme/app_text_styles.dart';
-import 'package:kutuku_e_commera/features/auth/presentation/views/home_view.dart';
 import 'package:kutuku_e_commera/features/auth/presentation/widgets/custom_head_line.dart';
 import 'package:kutuku_e_commera/features/auth/presentation/widgets/custom_text_form_field.dart';
 import 'package:kutuku_e_commera/features/auth/presentation/widgets/forget_password.dart';
 import 'package:kutuku_e_commera/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:kutuku_e_commera/features/onboarding/presentation/widgets/custom_button.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 class LoginViewBody extends StatefulWidget {
   const LoginViewBody({super.key});
@@ -25,9 +26,11 @@ class _LoginViewBodyState extends State<LoginViewBody> {
   final _passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   bool isLoading = false;
+
   static final RegExp _emailRegex = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
   );
+
   @override
   void dispose() {
     _emailController.dispose();
@@ -39,32 +42,32 @@ class _LoginViewBodyState extends State<LoginViewBody> {
   Widget build(BuildContext context) {
     return ModalProgressHUD(
       inAsyncCall: isLoading,
-
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: SingleChildScrollView(
           child: Form(
             key: formKey,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(height: 32),
+                const SizedBox(height: 32),
                 CustomHeadLine(
                   headLine: 'Login Account',
                   style: AppTextStyles.headingLarge(),
                 ),
-                SizedBox(height: 8),
+                const SizedBox(height: 8),
                 CustomHeadLine(
                   headLine: 'Please login with registered account',
                   style: AppTextStyles.headingMedium(),
                 ),
-                SizedBox(height: 25),
+                const SizedBox(height: 25),
+
+                // Email
                 CustomHeadLine(
                   headLine: 'Email',
                   style: AppTextStyles.headingLarge(),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 CustomTextFormField(
                   controller: _emailController,
                   prefixIcon: Icons.email,
@@ -73,18 +76,20 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     if (value == null || value.isEmpty) {
                       return 'Please enter your email';
                     }
-                    if (!_emailRegex.hasMatch(value)) {
+                    if (!_emailRegex.hasMatch(value.trim())) {
                       return 'Please enter a valid email address';
                     }
                     return null;
                   },
                 ),
-                SizedBox(height: 25),
+                const SizedBox(height: 25),
+
+                // Password
                 CustomHeadLine(
                   headLine: 'Password',
                   style: AppTextStyles.headingLarge(),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 CustomTextFormField(
                   controller: _passwordController,
                   obscureText: obscureText,
@@ -95,7 +100,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     ),
                     onPressed: () => setState(() => obscureText = !obscureText),
                   ),
-                  hintText: 'Create your password',
+                  hintText: 'Enter your password',
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Please enter your password';
@@ -106,35 +111,37 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     return null;
                   },
                 ),
-                SizedBox(height: 25),
+                const SizedBox(height: 12),
+
+                // Reset Password Link
+                GestureDetector(
+                  onTap: _onResetPasswordPressed,
+                  child: CustomHeadLine(
+                    alignment: Alignment.centerRight,
+                    headLine: 'Reset password',
+                    style: AppTextStyles.headingSmall(),
+                  ),
+                ),
+                const SizedBox(height: 25),
+
+                // Login Button
                 CustomButton(
                   buttonColor: AppColors.primary,
                   buttonTitle: 'Login',
                   textStyle: AppTextStyles.buttonText(color: Colors.white),
                   onPressed: loginUser,
                 ),
-                SizedBox(height: 16),
-                GestureDetector(
-                  onTap: () {
-                    showForgotPasswordSheet(
-                      context,
-                      onSendCode: (email) {
-                        // Send the verification code to this email.
-                      },
-                    );
-                  },
-                  child: CustomHeadLine(
-                    alignment: AlignmentGeometry.bottomRight,
-                    headLine: 'Reset password',
-                    style: AppTextStyles.headingSmall(),
-                  ),
-                ),
-                SizedBox(height: 32),
+                const SizedBox(height: 32),
+
+                // Divider Section
                 CustomHeadLine(
                   headLine: 'Or using other method',
                   style: AppTextStyles.headingMedium(),
                   alignment: Alignment.center,
                 ),
+                const SizedBox(height: 24),
+
+                // Google Sign In
                 GoogleSignInButton(onPressed: signInWithGoogle),
                 const SizedBox(height: 16),
               ],
@@ -146,25 +153,68 @@ class _LoginViewBodyState extends State<LoginViewBody> {
   }
 
   Future<void> loginUser() async {
+    if (!formKey.currentState!.validate()) return;
+
+    FocusScope.of(context).unfocus();
     setState(() => isLoading = true);
 
-    UserCredential credential = await FirebaseAuth.instance
-        .signInWithEmailAndPassword(
-          email: _emailController.text,
-          password: _passwordController.text,
-        );
-    if (credential.user != null) {
-      // Navigate to the home screen.
-    } else {
-      showErrorSnackBar('Failed to login. Please try again.');
-    }
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      );
 
-    setState(() => isLoading = false);
-    Navigator.pop(context);
-    Navigator.push(
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const HomeView()),
+        );
+      }
+    } on FirebaseAuthException catch (e) {
+      if (mounted) _handleAuthError(e);
+    } catch (_) {
+      if (mounted) showErrorSnackBar('حدث خطأ غير متوقع، حاول لاحقاً');
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
+  }
+
+  void _onResetPasswordPressed() {
+    showForgotPasswordSheet(
       context,
-      MaterialPageRoute(builder: (context) => const HomeView()),
+      onSendCode: (email) async {
+        Navigator.pop(context); // إغلاق الـ BottomSheet
+        try {
+          await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك',
+                ),
+                backgroundColor: Colors.green,
+              ),
+            );
+          }
+        } catch (_) {
+          if (mounted) {
+            showErrorSnackBar('فشل إرسال البريد، تأكد من صحة العنوان');
+          }
+        }
+      },
     );
+  }
+
+  void _handleAuthError(FirebaseAuthException e) {
+    String errorMessage = 'فشل تسجيل الدخول، تأكد من البيانات';
+    if (e.code == 'user-not-found') {
+      errorMessage = 'هذا الحساب غير موجود';
+    } else if (e.code == 'wrong-password' || e.code == 'invalid-credential') {
+      errorMessage = 'كلمة المرور أو البريد الإلكتروني غير صحيح';
+    } else if (e.code == 'invalid-email') {
+      errorMessage = 'البريد الإلكتروني غير صالح';
+    }
+    showErrorSnackBar(errorMessage);
   }
 
   void showErrorSnackBar(String message) {
@@ -183,8 +233,9 @@ class _LoginViewBodyState extends State<LoginViewBody> {
         if (defaultTargetPlatform == TargetPlatform.android) {
           await googleSignIn.initialize();
         }
-        final GoogleSignInAccount googleUser = await googleSignIn
+        final GoogleSignInAccount? googleUser = await googleSignIn
             .authenticate();
+        if (googleUser == null) return;
 
         final GoogleSignInAuthentication googleAuth = googleUser.authentication;
         final AuthCredential credential = GoogleAuthProvider.credential(
@@ -192,9 +243,16 @@ class _LoginViewBodyState extends State<LoginViewBody> {
         );
         await FirebaseAuth.instance.signInWithCredential(credential);
       }
+
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const HomeView()),
+        );
+      }
     } catch (_) {
       if (mounted) {
-        showErrorSnackBar(' Unexpected Error while signin with Google');
+        showErrorSnackBar('حدث خطأ أثناء تسجيل الدخول بـ Google');
       }
     }
   }

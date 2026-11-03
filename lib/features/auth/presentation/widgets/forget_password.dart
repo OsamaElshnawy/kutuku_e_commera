@@ -24,9 +24,9 @@ class ForgotPasswordSheet extends StatefulWidget {
 class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
   final _emailController = TextEditingController();
 
-  bool get _isValidEmail => RegExp(
-    r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-  ).hasMatch(_emailController.text.trim());
+  static final RegExp _emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+  bool get _isValidEmail => _emailRegex.hasMatch(_emailController.text.trim());
 
   @override
   void dispose() {
@@ -52,6 +52,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Center(
                 child: Container(
@@ -63,7 +64,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   ),
                 ),
               ),
-              const SizedBox(height: 42),
+              const SizedBox(height: 32),
               const Text(
                 'Forgot Password',
                 style: TextStyle(
@@ -72,12 +73,12 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               const Text(
                 'Enter your email',
                 style: TextStyle(color: Color(0xFFA6A9B8), fontSize: 16),
               ),
-              const SizedBox(height: 48),
+              const SizedBox(height: 32),
               const Text(
                 'Email',
                 style: TextStyle(
@@ -86,52 +87,49 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 14),
-              SizedBox(
-                height: 72,
-                child: TextField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  onChanged: (_) => setState(() {}),
-                  decoration: InputDecoration(
-                    hintText: 'Enter your email',
-                    hintStyle: const TextStyle(color: Color(0xFFA6A9B8)),
-                    prefixIcon: const Icon(
-                      Icons.mail_outline_rounded,
-                      color: Color(0xFF625DB5),
-                    ),
-                    suffixIcon: _isValidEmail
-                        ? const Padding(
-                            padding: EdgeInsets.all(20),
-                            child: Icon(
-                              Icons.check_circle,
-                              color: Color(0xFF12C879),
-                              size: 28,
-                            ),
-                          )
-                        : null,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 20,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(22),
-                      borderSide: const BorderSide(color: Color(0xFFF0F0F3)),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(22),
-                      borderSide: const BorderSide(
-                        color: Color(0xFF5651B8),
-                        width: 1.5,
-                      ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  hintText: 'Enter your email',
+                  hintStyle: const TextStyle(color: Color(0xFFA6A9B8)),
+                  prefixIcon: const Icon(
+                    Icons.mail_outline_rounded,
+                    color: Color(0xFF625DB5),
+                  ),
+                  suffixIcon: _isValidEmail
+                      ? const Padding(
+                          padding: EdgeInsets.all(12),
+                          child: Icon(
+                            Icons.check_circle,
+                            color: Color(0xFF12C879),
+                            size: 24,
+                          ),
+                        )
+                      : null,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 18,
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(22),
+                    borderSide: const BorderSide(color: Color(0xFFF0F0F3)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(22),
+                    borderSide: const BorderSide(
+                      color: Color(0xFF5651B8),
+                      width: 1.5,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 58),
+              const SizedBox(height: 36),
               SizedBox(
                 width: double.infinity,
-                height: 78,
+                height: 56,
                 child: ElevatedButton(
                   onPressed: _isValidEmail
                       ? () => widget.onSendCode(_emailController.text.trim())
