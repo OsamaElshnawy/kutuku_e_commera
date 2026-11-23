@@ -19,7 +19,8 @@ class CategoryTabView extends StatelessWidget {
       separatorBuilder: (context, index) => const SizedBox(height: 16),
       itemBuilder: (context, index) {
         return CategoryCard(
-imageUrl: imagesUrls[index % imagesUrls.length],          categoryName: categories[index],
+          imageUrl: imagesUrls[index % imagesUrls.length],
+          categoryName: categories[index],
           index: index,
         );
       },

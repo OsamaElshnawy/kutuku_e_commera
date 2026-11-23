@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kutuku_e_commera/core/theme/app_colors.dart';
 import 'package:kutuku_e_commera/features/home/data/models/product_model.dart';
 import 'package:kutuku_e_commera/features/home/presentation/views/widgets/product_card.dart';
 import 'offer_banner.dart';
@@ -24,8 +25,12 @@ class HomeTabView extends StatelessWidget {
               const Row(
                 children: [
                   Text(
-                    'New Arrivals',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    'Popular Products',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.navyBlue,
+                    ),
                   ),
                   SizedBox(width: 4),
                   Text('🔥', style: TextStyle(fontSize: 16)),

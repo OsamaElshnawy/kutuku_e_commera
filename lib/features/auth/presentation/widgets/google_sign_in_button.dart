@@ -32,6 +32,7 @@ class GoogleSignInButton extends StatelessWidget {
               style: AppTextStyles.headingMedium().copyWith(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
+                color: AppColors.navyBlue,
               ),
             ),
           ],
