@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kutuku_e_commera/core/theme/app_colors.dart';
 import 'package:kutuku_e_commera/core/theme/app_text_styles.dart';
+import 'package:kutuku_e_commera/features/cart/presentation/manager/bloc/cart_bloc.dart';
+import 'package:kutuku_e_commera/features/cart/presentation/manager/bloc/cart_event.dart';
 import 'package:kutuku_e_commera/features/home/data/models/product_model.dart';
 
 class ProductBottomNavigationBar extends StatelessWidget {
@@ -59,6 +62,9 @@ class ProductBottomNavigationBar extends StatelessWidget {
               ),
             ),
             onPressed: () {
+              (context).read<CartBloc>().add(
+                AddToCartEvent(product: product, quantity: quantity),
+              );
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text('Added ${product.title} to cart!'),

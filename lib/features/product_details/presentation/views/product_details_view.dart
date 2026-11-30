@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kutuku_e_commera/core/theme/app_colors.dart';
+import 'package:kutuku_e_commera/features/cart/presentation/widgets/cart_badge_icon.dart';
 import 'package:kutuku_e_commera/features/home/data/models/product_model.dart';
 import 'package:kutuku_e_commera/features/product_details/presentation/widgets/product_bottom_navigation_bar.dart';
 import 'package:kutuku_e_commera/features/product_details/presentation/widgets/product_image_slider.dart';
@@ -18,7 +20,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F6F6),
+      backgroundColor: AppColors.background,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         elevation: 0,
@@ -32,12 +34,7 @@ class _ProductDetailsViewState extends State<ProductDetailsView> {
         ),
         centerTitle: true,
         backgroundColor: Colors.transparent,
-        actions: [
-          IconButton(
-            icon: Icon(Icons.shopping_bag_outlined, color: Colors.black),
-            onPressed: () {},
-          ),
-        ],
+        actions: [CartBadgeIcon()],
       ),
       body: SingleChildScrollView(
         child: Column(

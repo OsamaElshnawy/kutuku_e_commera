@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kutuku_e_commera/core/theme/app_theme.dart';
 import 'package:kutuku_e_commera/features/auth/presentation/views/wrapper.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:kutuku_e_commera/features/cart/presentation/manager/bloc/cart_bloc.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -15,11 +17,14 @@ class Kutuku extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Kutuku',
-      theme: AppTheme.lightTheme,
-      home: const Wrapper(),
+    return MultiBlocProvider(
+      providers: [BlocProvider(create: (context) => CartBloc())],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Kutuku',
+        theme: AppTheme.lightTheme,
+        home: const Wrapper(),
+      ),
     );
   }
 }

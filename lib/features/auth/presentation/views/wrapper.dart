@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:kutuku_e_commera/features/auth/presentation/views/login_view.dart';
 import 'package:kutuku_e_commera/features/home/presentation/views/home_view.dart';
 import 'package:kutuku_e_commera/features/onboarding/presentation/views/onboarding_view.dart';
 

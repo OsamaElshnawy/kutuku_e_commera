@@ -320,6 +320,7 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
         if (defaultTargetPlatform == TargetPlatform.android) {
           await googleSignIn.initialize();
         }
+        // ignore: unnecessary_nullable_for_final_variable_declarations
         final GoogleSignInAccount? googleUser = await googleSignIn
             .authenticate();
         if (googleUser == null) return;

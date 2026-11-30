@@ -34,6 +34,7 @@ class RatingModel {
   final double rate;
   final int count;
   RatingModel({required this.rate, required this.count});
+  // ignore: strict_top_level_inference
   factory RatingModel.fromJson(json) {
     return RatingModel(rate: json['rate'], count: json['count']);
   }
