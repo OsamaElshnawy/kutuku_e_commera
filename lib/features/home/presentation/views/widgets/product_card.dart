@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kutuku_e_commera/core/theme/app_colors.dart';
+import 'package:kutuku_e_commera/features/favorites/presentation/widgets/favorite_button.dart';
 import 'package:kutuku_e_commera/features/home/data/models/product_model.dart';
 import 'package:kutuku_e_commera/features/product_details/presentation/views/product_details_view.dart';
 
@@ -55,14 +56,10 @@ class ProductCard extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.3),
+                      color: Colors.black.withValues(alpha: 0.5),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.favorite_border,
-                      size: 16,
-                      color: Colors.white,
-                    ),
+                    child: FavoriteButton(product: product),
                   ),
                 ),
               ],

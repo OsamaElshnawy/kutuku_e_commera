@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kutuku_e_commera/core/theme/app_colors.dart';
+import 'package:kutuku_e_commera/features/favorites/presentation/widgets/favorite_button.dart';
 import 'package:kutuku_e_commera/features/home/data/models/product_model.dart';
 
 class ProductInfoSection extends StatefulWidget {
@@ -50,7 +51,7 @@ class _ProductInfoSectionState extends State<ProductInfoSection> {
                   color: Colors.grey.shade200,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.favorite_border, color: Colors.grey),
+                child: FavoriteButton(product: widget.productModel),
               ),
             ],
           ),

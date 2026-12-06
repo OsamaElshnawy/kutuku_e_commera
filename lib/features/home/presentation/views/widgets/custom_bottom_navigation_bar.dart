@@ -4,6 +4,7 @@ import 'package:kutuku_e_commera/core/theme/app_colors.dart';
 import 'package:kutuku_e_commera/features/cart/presentation/manager/bloc/cart_bloc.dart';
 import 'package:kutuku_e_commera/features/cart/presentation/manager/bloc/cart_state.dart';
 import 'package:kutuku_e_commera/features/cart/presentation/views/cart_view.dart';
+import 'package:kutuku_e_commera/features/favorites/presentation/views/favorites_view.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
   const CustomBottomNavigationBar({super.key});
@@ -16,6 +17,11 @@ class CustomBottomNavigationBar extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => const CartView()),
+          );
+        } else if (index == 2) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const FavoritesView()),
           );
         }
       },
