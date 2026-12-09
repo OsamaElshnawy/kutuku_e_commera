@@ -5,11 +5,11 @@ import 'package:kutuku_e_commera/features/home/data/repos/home_repository.dart';
 import 'package:kutuku_e_commera/features/home/presentation/manager/bloc/home_bloc.dart';
 import 'package:kutuku_e_commera/features/home/presentation/manager/bloc/home_event.dart';
 import 'package:kutuku_e_commera/features/home/presentation/manager/bloc/home_state.dart';
-import 'package:kutuku_e_commera/features/home/presentation/views/widgets/custom_bottom_navigation_bar.dart';
-import 'widgets/custom_home_app_bar.dart';
-import 'widgets/custom_tab_bar.dart';
-import 'widgets/home_tab_view.dart';
-import 'widgets/category_tab_view.dart';
+import 'package:kutuku_e_commera/features/home/presentation/widgets/custom_bottom_navigation_bar.dart';
+import '../widgets/custom_home_app_bar.dart';
+import '../widgets/custom_tab_bar.dart';
+import '../widgets/home_tab_view.dart';
+import '../widgets/category_tab_view.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
